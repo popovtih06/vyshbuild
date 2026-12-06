@@ -1,0 +1,24 @@
+$kind: http-request
+description: ""
+url: http://127.0.0.1:18082/submissions
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: student_id
+      value: student-1
+      description: ""
+      disabled: false
+    - type: text
+      key: assignment_id
+      value: hw-3
+      description: ""
+      disabled: false
+    - type: file
+      key: file
+      src:
+        - /C:/vyshbuild/file-storing/homework.txt
+      description: ""
+      disabled: false
+order: 1000

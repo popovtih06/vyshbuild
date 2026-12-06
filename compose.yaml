@@ -1,0 +1,28 @@
+services:
+  file-storing:
+    build: ./file-storing
+    image: vyshbuild-storage
+    volumes:
+      - uploads:/data
+
+  file-analysis:
+    build: ./file-analysis
+    image: vyshbuild-analysis
+    environment:
+      STORE_URL: "http://file-storing:8080"
+    volumes:
+      - reports:/data/reports
+  gateway:
+    build: ./gateway
+    image: vyshbuild-gateway
+    environment:
+      STORE_URL: "http://file-storing:8080"
+      ANALYSIS_URL: "http://file-analysis:8081"
+    ports:
+      - "127.0.0.1:18082:8082"
+    volumes:
+      - submissions:/data/submissions
+volumes:
+  uploads:
+  reports:
+  submissions:
